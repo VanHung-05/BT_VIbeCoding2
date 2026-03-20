@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tổng quan - Hệ thống quản lý thư viện</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body class="lm-app" data-page="overview">
+    <div class="max-w-[1400px] mx-auto p-3">
+      <main class="flex gap-5">
+        <aside class="lm-sidebar">
+          <div class="lm-sidebar-brand">
+            <div class="lm-sidebar-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M4 4h16v15H6.5A2.5 2.5 0 0 0 4 21.5V4z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="lm-sidebar-title">Thư viện ĐH</div>
+              <div id="sidebarRole" class="lm-sidebar-sub"></div>
+            </div>
+          </div>
+
+          <nav class="lm-sidebar-nav">
+            <a data-view="overview" class="navBtn lm-navBtn" href="/app/overview">Tổng quan</a>
+            <a data-view="books" class="navBtn lm-navBtn" href="/app/books">Quản lý sách</a>
+            <a data-view="copies" class="navBtn lm-navBtn" href="/app/copies">Bản sao sách</a>
+            <a data-view="categories" class="navBtn lm-navBtn" href="/app/categories">Chuyên ngành</a>
+            <a data-view="readers" class="navBtn lm-navBtn" href="/app/readers">Độc giả</a>
+            <a data-view="borrow" class="navBtn lm-navBtn" href="/app/borrow">Mượn trả sách</a>
+            <a data-view="reports" class="navBtn lm-navBtn" href="/app/reports">Báo cáo thống kê</a>
+            <a id="staffNavBtn" data-view="staff" class="navBtn lm-navBtn hidden" href="/app/staff">Quản lý người dùng</a>
+          </nav>
+
+          <div class="lm-sidebar-bottom">
+            <div class="lm-userBadgeWrap">
+              <span id="userBadge" class="lm-userBadge"></span>
+            </div>
+            <button id="logoutBtn" class="hidden lm-logoutBtn" type="button">Đăng xuất</button>
+          </div>
+        </aside>
+
+        <section class="flex-1 min-w-0">
+          <div class="bg-white rounded-2xl shadow p-5 border border-slate-200">
+            <h2 id="overviewGreeting" class="text-4xl font-semibold mb-1">Xin chào, VanHung!</h2>
+            <p class="text-sm text-slate-600 mb-5">Tổng quan hệ thống quản lý thư viện</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+              <div class="lm-statCard">
+                <div class="lm-statTop">
+                  <div class="lm-statLabel">Đầu sách</div>
+                  <span class="lm-statIcon lm-statIcon-blue">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                      <path d="M4 4h16v15H6.5A2.5 2.5 0 0 0 4 21.5V4z"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="lm-statValue" id="overviewTotalBooks">0</div>
+              </div>
+              <div class="lm-statCard">
+                <div class="lm-statTop">
+                  <div class="lm-statLabel">Bản sao sách</div>
+                  <span class="lm-statIcon lm-statIcon-green">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                      <rect x="4" y="4" width="11" height="11" rx="2"></rect>
+                    </svg>
+                  </span>
+                </div>
+                <div class="lm-statValue" id="overviewTotalCopies">0</div>
+              </div>
+              <div class="lm-statCard">
+                <div class="lm-statTop">
+                  <div class="lm-statLabel">Độc giả</div>
+                  <span class="lm-statIcon lm-statIcon-orange">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="8.5" cy="7" r="4"></circle>
+                      <path d="M20 8v6M23 11h-6"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="lm-statValue" id="overviewTotalReaders">0</div>
+              </div>
+              <div class="lm-statCard">
+                <div class="lm-statTop">
+                  <div class="lm-statLabel">Đang mượn</div>
+                  <span class="lm-statIcon lm-statIcon-red">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 1l4 4-4 4"></path>
+                      <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                      <path d="M7 23l-4-4 4-4"></path>
+                      <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="lm-statValue" id="overviewTotalBorrowing">0</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
+

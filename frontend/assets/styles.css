@@ -1,0 +1,474 @@
+:root {
+  color-scheme: dark;
+  --lm-primary: #4f46e5; /* indigo-600 */
+  --lm-primary-2: #4338ca; /* indigo-700 */
+  --lm-ring: rgba(99, 102, 241, 0.28);
+  --lm-border: rgba(148, 163, 184, 0.18);
+  --lm-card: rgba(2, 6, 23, 0.55);
+  --lm-bg-1: #1e2a5a;
+  --lm-bg-2: #0b2a3a;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(79, 70, 229, 0.25) 0%, transparent 60%),
+    radial-gradient(900px 500px at 90% 0%, rgba(14, 165, 233, 0.18) 0%, transparent 55%),
+    #070a14;
+  color: rgba(226, 232, 240, 0.98);
+}
+
+/* Login page: nền sáng riêng (login.html) */
+body.lm-login {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.lm-light-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+  padding: 18px;
+}
+
+body.lm-login input,
+body.lm-login select {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+body.lm-login input::placeholder {
+  color: rgba(100, 116, 139, 0.95) !important;
+}
+
+body.lm-login .border-slate-200 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+body.lm-login .text-slate-600 {
+  color: rgba(71, 85, 105, 0.98) !important;
+}
+
+body.lm-login .text-slate-500 {
+  color: rgba(100, 116, 139, 0.98) !important;
+}
+
+header {
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  padding: 14px 16px;
+  backdrop-filter: blur(10px);
+}
+
+body.lm-login header {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Focus style (override Tailwind defaults where needed) */
+input:focus,
+select:focus,
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--lm-ring);
+}
+
+input,
+select {
+  background: rgba(2, 6, 23, 0.72);
+  color: rgba(226, 232, 240, 0.98);
+}
+
+input::placeholder {
+  color: rgba(148, 163, 184, 0.75);
+}
+
+/* Navigation buttons */
+.navBtn {
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    transform 0.08s ease;
+  border-color: var(--lm-border);
+  background: rgba(2, 6, 23, 0.48);
+  color: rgba(226, 232, 240, 0.98);
+  border-width: 1px;
+}
+.navBtn:hover {
+  background: rgba(67, 56, 202, 0.18);
+  border-color: rgba(99, 102, 241, 0.45);
+}
+.navBtn:active {
+  transform: translateY(1px);
+}
+
+/* Inputs / selects */
+input,
+select {
+  border-color: var(--lm-border);
+  border-width: 1px;
+}
+
+/* Override a few Tailwind light backgrounds used in the markup */
+.bg-white\/85 {
+  background: rgba(2, 6, 23, 0.62) !important;
+}
+.border-slate-200 {
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+.bg-slate-50\/70 {
+  background-color: rgba(2, 6, 23, 0.48) !important;
+}
+.bg-slate-100 {
+  background-color: rgba(15, 23, 42, 0.65) !important;
+}
+.text-slate-600 {
+  color: rgba(148, 163, 184, 0.95) !important;
+}
+
+/* Tables */
+th,
+td {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+thead th {
+  font-weight: 650;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(67, 56, 202, 0.16));
+  border-bottom: 1px solid rgba(99, 102, 241, 0.22);
+}
+
+tbody tr {
+  transition: background-color 0.12s ease;
+}
+tbody tr:hover {
+  background: rgba(99, 102, 241, 0.12);
+}
+
+/* Buttons: keep Tailwind colors but improve hover/active */
+button {
+  transition: box-shadow 0.15s ease, background-color 0.15s ease,
+    transform 0.08s ease;
+}
+button:active {
+  transform: translateY(1px);
+}
+
+button.border {
+  background: rgba(2, 6, 23, 0.25);
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  color: rgba(226, 232, 240, 0.98);
+}
+button.border:hover {
+  background: rgba(67, 56, 202, 0.16);
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+
+/* =========================
+   App layout (9 ảnh mẫu)
+   ========================= */
+
+body.lm-app {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+/* Sidebar */
+.lm-sidebar {
+  width: 280px;
+  min-height: calc(100vh - 2rem);
+  background: linear-gradient(180deg, #111827 0%, #0b1220 100%);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lm-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 14px;
+}
+
+.lm-sidebar-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(37, 99, 235, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.lm-sidebar-title {
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.lm-sidebar-sub {
+  color: rgba(148, 163, 184, 0.95);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.lm-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 6px 10px;
+}
+
+.lm-sidebar .navBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: rgba(226, 232, 240, 0.95) !important;
+  font-weight: 600;
+}
+
+.lm-sidebar .navBtn:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.lm-sidebar .navBtn.lm-nav-active {
+  background: rgba(37, 99, 235, 0.22) !important;
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+.lm-sidebar-bottom {
+  margin-top: auto;
+  padding: 12px 8px 4px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.lm-userBadgeWrap {
+  padding: 6px 6px 10px;
+}
+
+.lm-userBadge {
+  color: rgba(148, 163, 184, 0.95);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lm-logoutBtn {
+  width: 100%;
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
+}
+
+.lm-logoutBtn:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* Main cards / stat */
+.lm-statCard {
+  background: white;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.lm-statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lm-statIcon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lm-statIcon-blue {
+  color: #2563eb;
+}
+
+.lm-statIcon-green {
+  color: #16a34a;
+}
+
+.lm-statIcon-orange {
+  color: #d97706;
+}
+
+.lm-statIcon-red {
+  color: #dc2626;
+}
+
+.lm-statLabel {
+  font-size: 12px;
+  color: rgba(100, 116, 139, 0.98);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.lm-statValue {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Override dark global inputs for app */
+body.lm-app input,
+body.lm-app select,
+body.lm-app textarea {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: rgba(15, 23, 42, 0.98) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+body.lm-app input::placeholder,
+body.lm-app textarea::placeholder {
+  color: rgba(100, 116, 139, 0.95) !important;
+}
+
+/* Brighten outline/secondary buttons that looked dim. */
+body.lm-app button.border {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.55) !important;
+  font-weight: 600;
+}
+
+body.lm-app button.border:hover {
+  background: #f8fafc !important;
+  border-color: rgba(37, 99, 235, 0.45) !important;
+  color: #1d4ed8 !important;
+}
+
+/* Buttons requested: Lam moi / Tra / Tai should not be white. */
+#refreshCategoriesBtn,
+#refreshReadersBtn,
+#refreshBookTitlesBtn,
+#refreshCopiesBtn,
+#refreshStaffBtn,
+#returnBtn,
+#unreturnedBtn {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  font-weight: 600;
+}
+
+#refreshCategoriesBtn:hover,
+#refreshReadersBtn:hover,
+#refreshBookTitlesBtn:hover,
+#refreshCopiesBtn:hover,
+#refreshStaffBtn:hover,
+#returnBtn:hover,
+#unreturnedBtn:hover {
+  background: #bfdbfe !important;
+  color: #1e40af !important;
+  border-color: rgba(29, 78, 216, 0.45) !important;
+}
+
+body.lm-app th,
+body.lm-app td {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+
+body.lm-app thead th {
+  background: #f8fafc !important;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.18) !important;
+}
+
+body.lm-app tbody tr:hover {
+  background: rgba(37, 99, 235, 0.05) !important;
+}
+
+body.lm-app .flex-1 > div {
+  min-height: calc(100vh - 2rem);
+  border-radius: 18px !important;
+}
+
+#categoriesFormPanel,
+#readersFormPanel,
+#booksFormPanel,
+#copiesFormPanel,
+#borrowFormPanel,
+#staffFormPanel {
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.lm-modal {
+  backdrop-filter: blur(1px);
+}
+
+.lm-modal .bg-white {
+  border-radius: 16px;
+}
+
+.lm-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #ffffff;
+  transition: all 0.15s ease;
+}
+
+.lm-action-btn svg {
+  pointer-events: none;
+}
+
+.lm-action-edit {
+  color: #2563eb;
+}
+
+.lm-action-edit:hover {
+  background: #eff6ff;
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+.lm-action-delete {
+  color: #dc2626;
+}
+
+.lm-action-delete:hover {
+  background: #fef2f2;
+  border-color: rgba(220, 38, 38, 0.3);
+}
+
